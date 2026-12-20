@@ -62,10 +62,9 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({open, onClose}) =
             <span>Method 1: One-click GitHub APK Build (Recommended)</span>
           </h3>
           <ol className="space-y-2 text-xs text-slate-300 leading-relaxed list-decimal list-inside">
-            <li>Click the <strong>GitHub</strong> button in AI Studio chat to push this app to your GitHub repository.</li>
-            <li>Open your repo on GitHub and click the <strong>Actions</strong> tab.</li>
-            <li>Select <strong>Build Android APK</strong> (runs automatically on push to <code className="font-mono text-amber-300">main</code>).</li>
-            <li>Download the compiled <strong>soma-5ema-debug-apk</strong> artifact, unzip it, and install <code className="font-mono text-emerald-300">app-debug.apk</code> on your phone.</li>
+            <li>Click the <strong>GitHub</strong> button in AI Studio chat to push this app to <code className="font-mono text-amber-300">somnathkumbhar60-ux/Soma-forex-trading</code>.</li>
+            <li>Open the <strong>Actions</strong> tab and wait for <strong>Build Android APK</strong> to complete (runs automatically on push to <code className="font-mono text-amber-300">main</code>).</li>
+            <li>Open <strong>Releases</strong> (or the Actions artifact) and download <code className="font-mono text-emerald-300">Soma-5EMA-BTCUSD.apk</code> directly to your phone.</li>
           </ol>
         </div>
 

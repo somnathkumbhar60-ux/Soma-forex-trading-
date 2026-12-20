@@ -27,9 +27,6 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
@@ -40,6 +37,8 @@ jobs:
         run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
 
       - name: Add Android platform and sync assets
+        env:
+          CI: 'true'
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
@@ -64,7 +63,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Rename APK for download
+      - name: Prepare APK file
         run: cp android/app/build/outputs/apk/debug/app-debug.apk ./Soma-5EMA-BTCUSD.apk
 
       - name: Upload APK artifact
@@ -79,7 +78,7 @@ jobs:
         with:
           tag_name: latest-apk
           name: Soma 5 EMA BTCUSD (Latest APK)
-          body: Download `Soma-5EMA-BTCUSD.apk` directly and install it on your Android device.
+          body: Download `Soma-5EMA-BTCUSD.apk` and install it on your Android device.
           files: Soma-5EMA-BTCUSD.apk
           make_latest: "true"
         env:

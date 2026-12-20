@@ -11,10 +11,9 @@ A mobile-first Progressive Web App (PWA) and Android APK-ready trading workspace
 - **PWA & Offline Ready** with Web App Manifest, service worker caching, and install prompt.
 
 ## Build the Android APK on GitHub (Automated)
-1. Push/sync this repository to GitHub.
-2. Open the repository's **Actions** tab on GitHub.
-3. Run or open the **Build Android APK** workflow (`.github/workflows/build-apk.yml` runs automatically on every push to `main` / `master`).
-4. Download the **soma-5ema-debug-apk** artifact, unzip it, and install `app-debug.apk` on your Android device.
+1. Push/sync this project to **`somnathkumbhar60-ux/Soma-forex-trading`** using the GitHub panel.
+2. Open `https://github.com/somnathkumbhar60-ux/Soma-forex-trading/actions` and wait for **Build Android APK** to finish (it runs automatically on push to `main` or `master`, or click **Run workflow**).
+3. Download **`Soma-5EMA-BTCUSD.apk`** directly from **`https://github.com/somnathkumbhar60-ux/Soma-forex-trading/releases`** (or from the **soma-5ema-debug-apk** artifact inside the completed Actions run).
 
 ## Build Locally with Capacitor
 ```bash
