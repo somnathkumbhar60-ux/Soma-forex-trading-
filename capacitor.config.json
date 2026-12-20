@@ -1,0 +1,12 @@
+{
+  "appId": "com.soma5ema.btcusd",
+  "appName": "Soma 5 EMA",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#05070a",
+    "allowMixedContent": false
+  }
+}

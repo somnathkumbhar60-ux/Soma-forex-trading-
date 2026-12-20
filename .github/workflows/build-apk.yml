@@ -1,0 +1,86 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21 (for Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Install Capacitor Android CLI
+        run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
+
+      - name: Add Android platform and sync assets
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Copy Soma 5 EMA app icons into Android resources
+        run: |
+          if [ -f "public/pwa-192x192.png" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                cp public/pwa-192x192.png "$dir/ic_launcher.png" 2>/dev/null || true
+                cp public/pwa-192x192.png "$dir/ic_launcher_round.png" 2>/dev/null || true
+                cp public/pwa-maskable-512x512.png "$dir/ic_launcher_foreground.png" 2>/dev/null || true
+              fi
+            done
+          fi
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK for download
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ./Soma-5EMA-BTCUSD.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: soma-5ema-debug-apk
+          path: Soma-5EMA-BTCUSD.apk
+          retention-days: 30
+
+      - name: Publish direct APK download to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: Soma 5 EMA BTCUSD (Latest APK)
+          body: Download `Soma-5EMA-BTCUSD.apk` directly and install it on your Android device.
+          files: Soma-5EMA-BTCUSD.apk
+          make_latest: "true"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

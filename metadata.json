@@ -1,0 +1,6 @@
+{
+  "name": "Soma 5 EMA Algo — BTCUSD Trading",
+  "description": "Mobile-first BTCUSD 5 EMA algorithmic trading app with live charts, bar-by-bar replay, backtesting, paper order execution, PWA installability, and GitHub Android APK build workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
